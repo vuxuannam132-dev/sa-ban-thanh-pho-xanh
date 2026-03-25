@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sa Bàn Thành Phố Xanh - Lớp 11D2 THPT Đoàn Kết</title>
+  <meta name="description" content="Website giới thiệu sản phẩm sa bàn mô hình thành phố xanh thông minh của lớp 11D2 trường THPT Đoàn Kết-Hai Bà Trưng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== INTRO SCREEN ===== -->
+  <div id="intro-screen">
+    <div class="intro-particles" id="intro-particles"></div>
+    <div class="intro-content">
+      <p class="intro-line" id="intro-line-1">Xin trân trọng giới thiệu</p>
+      <p class="intro-line" id="intro-line-2">Một sản phẩm của lớp 11D2</p>
+      <p class="intro-line intro-main" id="intro-line-3">Sa Bàn Mô Hình Thành Phố Xanh</p>
+    </div>
+  </div>
+
+  <!-- ===== MAIN WEBSITE ===== -->
+  <div id="main-site" class="hidden">
+
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-logo">
+        <span class="nav-logo-icon">🏙️</span>
+        <span class="nav-logo-text">11D2 GeoTeam</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link" id="nav-about">Về Chúng Tôi</a></li>
+        <li><a href="#product" class="nav-link" id="nav-product">Về Sản Phẩm</a></li>
+        <li><a href="#meaning" class="nav-link" id="nav-meaning">Ý Nghĩa Sản Phẩm</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg-orb orb1"></div>
+      <div class="hero-bg-orb orb2"></div>
+      <div class="hero-bg-orb orb3"></div>
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-content reveal-up">
+        <div class="hero-badge" id="hero-badge">📍 THPT Đoàn Kết - Hai Bà Trưng</div>
+        <h1 class="hero-title" id="hero-title">Sa Bàn Địa Lý<br/><span class="hero-title-accent" id="hero-title-accent">Thành Phố Thông Minh</span></h1>
+        <p class="hero-subtitle">Lớp 11D2 · Nhóm Địa Lý</p>
+      </div>
+      <div class="hero-scroll-cta reveal-up" id="scroll-cta">
+        <span class="scroll-label">Tìm Hiểu Sản Phẩm</span>
+        <div class="scroll-arrow" id="scroll-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT SECTION -->
+    <section id="product">
+      <div class="section-header">
+        <div class="section-badge">🔬 Về Sản Phẩm</div>
+        <h2 class="section-title">Cấu Trúc Sản Phẩm</h2>
+        <p class="section-subtitle">Sa bàn mô hình thành phố thông minh tích hợp công nghệ hiện đại</p>
+      </div>
+      <div class="tree-container" id="tree-container">
+        <!-- ROOT -->
+        <div class="tree-root">
+          <div class="tree-node root-node">
+            <div class="node-icon" id="root-node-icon">🏙️</div>
+            <div class="node-text" id="root-node-text">Sa Bàn Thành Phố Thông Minh</div>
+          </div>
+        </div>
+        <!-- BRANCHES (dynamic from JS) -->
+        <div class="tree-branches" id="tree-branches">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MEANING SECTION -->
+    <section id="meaning">
+      <div class="meaning-bg-glow"></div>
+      <div class="section-header">
+        <div class="section-badge">💡 Ý Nghĩa Sản Phẩm</div>
+        <h2 class="section-title">Tại Sao Sản Phẩm Quan Trọng?</h2>
+        <p class="section-subtitle">Những giá trị cốt lõi mà sa bàn mang lại</p>
+      </div>
+      <div class="meaning-layout">
+        <!-- 3D City -->
+        <div class="city-3d-wrapper">
+          <div class="city-3d-scene" id="city-scene">
+            <div class="city-3d-label">Xoay để khám phá 360°</div>
+            <div id="city-3d-container"></div>
+          </div>
+        </div>
+        <!-- Meaning Cards -->
+        <div class="meaning-cards-grid">
+          <div class="meaning-card glass-interactive mc1">
+            <div class="mc-icon">🏙️</div>
+            <h3>Hiểu Tổ Chức Không Gian Đô Thị</h3>
+            <p>Thông qua sa bàn, học sinh thấy được cách bố trí nhà ở, trường học, bệnh viện, đường giao thông, công viên và các khu chức năng trong một thành phố hiện đại.</p>
+          </div>
+          <div class="meaning-card glass-interactive mc2">
+            <div class="mc-icon">💻</div>
+            <h3>Ứng Dụng Công Nghệ Quản Lý Thành Phố</h3>
+            <p>Sa bàn cho thấy vai trò của đèn giao thông tự động, năng lượng mặt trời, hệ thống cảnh báo, camera và cảm biến trong nâng cao chất lượng cuộc sống.</p>
+          </div>
+          <div class="meaning-card glass-interactive mc3">
+            <div class="mc-icon">🌿</div>
+            <h3>Nâng Cao Ý Thức Bảo Vệ Môi Trường</h3>
+            <p>Sản phẩm giúp học sinh nhận thức tầm quan trọng của không gian xanh, tiết kiệm năng lượng, giảm ô nhiễm và xây dựng thành phố thân thiện với môi trường.</p>
+          </div>
+          <div class="meaning-card glass-interactive mc4">
+            <div class="mc-icon">🔧</div>
+            <h3>Rèn Luyện Tư Duy Sáng Tạo & STEM</h3>
+            <p>Khi làm sa bàn, học sinh vận dụng kiến thức Địa lý kết hợp với Khoa học, Công nghệ, Kĩ thuật và Toán học để thiết kế, lắp ráp và giải quyết vấn đề thực tiễn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-badge">👥 Về Chúng Tôi</div>
+        <h2 class="section-title" id="team-title">Team Địa Lý 11D2</h2>
+        <p class="section-subtitle" id="team-school">THPT Đoàn Kết - Hai Bà Trưng</p>
+      </div>
+      <div class="team-group" id="group-design">
+        <div class="group-header"><div class="group-icon">🎨</div><h3 class="group-title">Nhóm Thiết Kế</h3><div class="group-line"></div></div>
+        <div class="members-grid" id="members-design"></div>
+      </div>
+      <div class="team-group" id="group-construction">
+        <div class="group-header"><div class="group-icon">🔨</div><h3 class="group-title">Nhóm Thi Công</h3><div class="group-line"></div></div>
+        <div class="members-grid" id="members-construction"></div>
+      </div>
+      <div class="team-group" id="group-ideas">
+        <div class="group-header"><div class="group-icon">💡</div><h3 class="group-title">Nhóm Ý Tưởng</h3><div class="group-line"></div></div>
+        <div class="members-grid" id="members-ideas"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="footer-content">
+        <div class="footer-logo"><span>🏙️ 11D2 GeoTeam</span></div>
+        <p class="footer-school">THPT Đoàn Kết - Hai Bà Trưng</p>
+        <p class="footer-copy">© 2025 Lớp 11D2 · Nhóm Địa Lý · Sa Bàn Thành Phố Thông Minh</p>
+        <div class="footer-secret-zone" id="footer-secret">
+          <button class="admin-float-btn" onclick="openAdmin()" title="Mở bảng quản trị">🔐 Quản Trị</button>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- end main-site -->
+
+  <!-- ===== MODALS (populated by JS) ===== -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal" id="modal-dynamic">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon" id="modal-dyn-icon"></div>
+    <h2 class="modal-title" id="modal-dyn-title"></h2>
+    <div class="modal-body" id="modal-dyn-body"></div>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div class="admin-overlay" id="admin-overlay"></div>
+  <div class="admin-panel" id="admin-panel">
+    <div class="admin-header">
+      <h2>🔐 Cổng Quản Trị</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <!-- Login -->
+    <div id="admin-login-view">
+      <p class="admin-login-label">Nhập mã bí mật để truy cập</p>
+      <input type="password" id="admin-code-input" placeholder="Nhập mã..." class="admin-input" />
+      <button class="admin-btn" onclick="checkAdminCode()">Xác Nhận</button>
+      <p class="admin-error hidden" id="admin-error">Mã không đúng. Thử lại!</p>
+    </div>
+
+    <!-- Main Admin View -->
+    <div id="admin-main-view" class="hidden">
+      <!-- Top-level nav tabs -->
+      <div class="admin-nav-tabs">
+        <button class="admin-nav-tab active" onclick="switchAdminSection('members')" id="navtab-members">👥 Thành Viên</button>
+        <button class="admin-nav-tab" onclick="switchAdminSection('products')" id="navtab-products">📦 Sản Phẩm</button>
+        <button class="admin-nav-tab" onclick="switchAdminSection('settings')" id="navtab-settings">⚙️ Cài Đặt</button>
+      </div>
+
+      <!-- Section: Members -->
+      <div class="admin-section active" id="admin-sec-members">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchMemberTab('design')" id="tab-design">🎨 Thiết Kế</button>
+          <button class="admin-tab" onclick="switchMemberTab('construction')" id="tab-construction">🔨 Thi Công</button>
+          <button class="admin-tab" onclick="switchMemberTab('ideas')" id="tab-ideas">💡 Ý Tưởng</button>
+        </div>
+        <div class="admin-add-form">
+          <h3>Thêm Thành Viên</h3>
+          <input type="text" id="member-name" placeholder="Tên thành viên" class="admin-input" />
+          <input type="text" id="member-role" placeholder="Chức vụ / Vai trò" class="admin-input" />
+          <input type="text" id="member-emoji" placeholder="Emoji đại diện (vd: 👦)" class="admin-input" />
+          <button class="admin-btn" onclick="addMember()">➕ Thêm Thành Viên</button>
+        </div>
+        <div class="admin-member-list" id="admin-member-list"></div>
+      </div>
+
+      <!-- Section: Products -->
+      <div class="admin-section" id="admin-sec-products">
+        <h3 class="admin-section-title">Chỉnh Sửa Thông Tin Sản Phẩm</h3>
+        <div id="admin-products-list">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- Section: Settings -->
+      <div class="admin-section" id="admin-sec-settings">
+        <h3 class="admin-section-title">Cài Đặt Chung</h3>
+
+        <label style="font-size:0.78rem;color:var(--text-2);font-weight:600;margin-bottom:4px;display:block">Tên Sản Phẩm</label>
+        <input type="text" id="setting-product-name" placeholder="Sa Bàn Thành Phố Thông Minh" class="admin-input" />
+
+        <label style="font-size:0.78rem;color:var(--text-2);font-weight:600;margin-bottom:4px;display:block;margin-top:8px">Tên Đội Nhóm</label>
+        <input type="text" id="setting-team-name" placeholder="Team Địa Lý 11D2" class="admin-input" />
+
+        <label style="font-size:0.78rem;color:var(--text-2);font-weight:600;margin-bottom:4px;display:block;margin-top:8px">Tên Trường</label>
+        <input type="text" id="setting-school-name" placeholder="THPT Đoàn Kết - Hai Bà Trưng" class="admin-input" />
+
+        <div class="admin-divider"></div>
+
+        <label style="font-size:0.78rem;color:var(--text-2);font-weight:600;margin-bottom:4px;display:block">Ảnh Nền Website (URL)</label>
+        <input type="text" id="setting-bg-image" placeholder="https://example.com/background.jpg" class="admin-input" />
+        <div style="display:flex;gap:6px;margin-top:2px">
+          <button class="admin-btn" onclick="saveSettings()" style="flex:1">💾 Lưu Cài Đặt</button>
+        </div>
+        <div class="admin-divider"></div>
+        <button class="admin-btn-danger" onclick="resetAllData()">🔄 Reset Về Mặc Định</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
